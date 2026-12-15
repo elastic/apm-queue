@@ -11,8 +11,11 @@ runs:
     - uses: 'google-github-actions/setup-gcloud@v2'
     - uses: 'google-github-actions/get-gke-credentials@v2'
       with:
-        cluster_name: 'autopilot-oblt'
-        location: 'us-central1'
+        # autopilot-oblt was decommissioned as part of the oblt-framework
+        # "one k8s cluster to report 'em all" consolidation (elastic/oblt-framework#2338);
+        # shared-k8s is its replacement, a standard (zonal, not Autopilot) GKE cluster.
+        cluster_name: 'shared-k8s'
+        location: 'us-central1-c'
     - uses: actions/setup-go@v5
       with:
         go-version-file: 'go.mod'
